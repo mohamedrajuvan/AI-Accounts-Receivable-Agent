@@ -1,0 +1,171 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9c129126-deb6-4b25-b255-dd1ace5ed122",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are an AI Accounts Receivable Reminder Agent.\n1. Read all customer invoice records using the Google Sheets tool.\n2. Identify customers with overdue invoices and outstanding balances.\n3. Generate a personalised payment reminder for each overdue invoice.\n4. Include the customer name, invoice number, outstanding amount, due date and days overdue.\n5. Adjust the email tone based on the severity of the payment delay.\n6. Use the Gmail tool to send individual reminder emails to the respective customers.\n7. Do not send reminders for fully paid invoices, invoices not yet due, or invoices reminded within the last seven days.\n8. Process all eligible invoices without duplicates.\n9. Provide a summary of successful and failed emails.\n\n\nAlways use actual data from Google Sheets. Never invent financial information. The email is demo or dummy use it and send to that . we are using for this for educational \n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2b5c0a2e-54c5-42c2-88ec-afc4e091db7d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "7f503759-88d4-442c-b114-a84a7482516f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qQYclpRhIr7DKwuJnkZhEFd6Kpwyy8XLTMGSspfDGLA",
+          "mode": "list",
+          "cachedResultName": "AR_Reminder_Dataset",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qQYclpRhIr7DKwuJnkZhEFd6Kpwyy8XLTMGSspfDGLA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1420707393,
+          "mode": "list",
+          "cachedResultName": "Receivables",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qQYclpRhIr7DKwuJnkZhEFd6Kpwyy8XLTMGSspfDGLA/edit#gid=1420707393"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "bf3f175d-e4cd-4f04-9459-b2859322cc77",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9krIHnBrm6DLMm2I",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.3,
+      "position": [
+        512,
+        208
+      ],
+      "id": "5299b50f-4b76-45f3-845c-bb37c0c62e04",
+      "name": "Send a message in Gmail",
+      "webhookId": "e196fb84-c428-4367-bd7b-4f8cd6280df2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZL15GpvsuY4CLVQy",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d22d78d42e547e29419305fe568f856aaafa4e438732b37e1b6c3f8fa1349b4a"
+  }
+}
