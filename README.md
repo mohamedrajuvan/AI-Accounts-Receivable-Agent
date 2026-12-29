@@ -60,3 +60,16 @@ Workflow screenshots and the exported n8n workflow JSON file are available in th
 ## Disclaimer
 
 This project was developed for educational and demonstration purposes using dummy customer and invoice information.
+
+## Workflow Overview
+
+The following screenshot illustrates the complete n8n workflow architecture.
+
+![Workflow Overview](AI%20agent%20Workflow%20overview.png)
+
+## Workflow Execution
+
+The workflow was successfully executed and the reminder emails were verified.
+
+![Workflow Execution](AI%20Agent%20Workflow%20execution.png)
+
